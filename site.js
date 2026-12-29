@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  document.documentElement.classList.add('js');
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -13,7 +14,6 @@
 
   /* ---------- Split headings into masked words ---------- */
   function splitNode(node, counter) {
-    $$('*', node).length; // noop: keep live NodeList out of the loop below
     Array.prototype.slice.call(node.childNodes).forEach(function (child) {
       if (child.nodeType === 3) {
         var frag = document.createDocumentFragment();
@@ -66,7 +66,7 @@
   if (!intro || reduced) {
     endIntro();
   } else {
-    var count = $('#introCount'), bar = $('.intro__bar i'), t0 = performance.now(), DUR = 1150;
+    var count = $('#introCount'), bar = $('.intro__bar i'), t0 = performance.now(), DUR = 920;
     (function tick(now) {
       var t = clamp((now - t0) / DUR), e = easeIO(t);
       count.textContent = ('00' + Math.round(e * 100)).slice(-3);
@@ -82,12 +82,15 @@
     var ctx = canvas.getContext('2d');
     var W = 0, H = 0, dpr = 1, S = 64, cols = 0, rows = 0, pts = [], travellers = [], pings = [];
     var mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
-    var visible = true;
+    var visible = false, pending = 0;
+    function scheduleCanvas() {
+      if (visible && !pending) pending = requestAnimationFrame(frame);
+    }
 
     function build() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       var r = canvas.getBoundingClientRect();
-      W = r.width; H = r.height;
+      W = r.width; H = r.height; scheduleCanvas();
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       S = W < 700 ? 44 : 64;
@@ -118,9 +121,11 @@
     }
 
     function frame(now) {
-      requestAnimationFrame(frame);
-      if (!visible || !heroStart) return;
-      var t = now / 1000;
+      pending = 0;
+      if (!visible) return;
+      if (!reduced) scheduleCanvas();
+      if (!heroStart) return;
+      var t = reduced ? 0 : now / 1000;
       var asm = reduced ? 1 : clamp((now - heroStart) / 2400);
       mouse.x = lerp(mouse.x, mouse.tx, 0.12); mouse.y = lerp(mouse.y, mouse.ty, 0.12);
       ctx.clearRect(0, 0, W, H);
@@ -154,7 +159,7 @@
       for (k = 0; k < B; k++) {
         var seg = buckets[k];
         if (!seg.length) continue;
-        ctx.strokeStyle = 'rgba(124,139,255,' + (0.06 + k * 0.11) + ')';
+        ctx.strokeStyle = 'rgba(159,190,235,' + (0.06 + k * 0.11) + ')';
         ctx.beginPath();
         for (var s = 0; s < seg.length; s += 2) { ctx.moveTo(seg[s].x, seg[s].y); ctx.lineTo(seg[s + 1].x, seg[s + 1].y); }
         ctx.stroke();
@@ -199,14 +204,16 @@
 
     build();
     window.addEventListener('resize', build);
-    if (finePointer) {
+    if (finePointer && !reduced) {
       window.addEventListener('pointermove', function (e) {
         var r = canvas.getBoundingClientRect();
         mouse.tx = e.clientX - r.left; mouse.ty = e.clientY - r.top;
       }, { passive: true });
     }
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(canvas);
-    requestAnimationFrame(frame);
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      scheduleCanvas();
+    }).observe(canvas);
   })();
 
   /* ---------- Ticker ---------- */
@@ -219,7 +226,7 @@
   /* ---------- Converge scene ---------- */
   var stage = $('#stage'), conv = null;
   if (stage) {
-    var names = ['Sales', 'Channels', 'Menus', 'Suppliers', 'Kitchens', 'Branches', 'Teams', 'Guests'];
+    var names = ['Sales', 'Invoices', 'Rebates', 'Freight', 'Returns', 'Routes', 'Orders', 'Unit costs'];
     var scatter = [[0.04, 0.1, -9], [0.52, 0.02, 6], [0.3, 0.3, -4], [0.7, 0.26, 10], [0.08, 0.56, 7], [0.5, 0.6, -8], [0.74, 0.76, 5], [0.24, 0.84, -6]];
     var lines = $('#stageLines'), core = $('#stageCore'), card = $('#stageOut'), cards = $$('.stage__card', card), steps = $$('#steps li');
     var chips = names.map(function (n, i) {
@@ -290,7 +297,7 @@
     var track = $('#routeTrack'), fill = $('#routeFill'), lot = $('#routeLot'), stops = $$('.stop', track);
     journey = { measure: function () {
       var gut = parseFloat(getComputedStyle(track).paddingLeft);
-      journey.over = Math.max(0, track.scrollWidth - window.innerWidth);
+      journey.over = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
       journey.lineW = track.scrollWidth - gut * 2;
       journey.at = stops.map(function (s) { return (s.offsetLeft - gut + 28) / journey.lineW; });
     }, update: function (p) {
@@ -300,7 +307,7 @@
       lot.style.transform = 'translateX(' + q * journey.lineW + 'px)';
       var hazard = false;
       stops.forEach(function (s, i) {
-        var on = q >= journey.at[i] - 0.004;
+        var on = reduced || innerHeight <= 600 || i === 0 || q >= journey.at[i] - 0.004;
         s.classList.toggle('is-on', on);
         if (on && s.classList.contains('stop--hazard')) hazard = !(stops[i + 1] && q >= journey.at[i + 1] - 0.004);
       });
@@ -326,10 +333,30 @@
   }
 
   /* ---------- Scroll loop ---------- */
+  var menu = $('.menu'), navBar = $('#nav');
+  function setNav(value){
+    navBar.classList.toggle('open',value);
+    menu.setAttribute('aria-expanded',String(value));
+    menu.setAttribute('aria-label', value ? 'Close navigation' : 'Open navigation');
+  }
+  menu.onclick = function () {setNav(!navBar.classList.contains('open'));};
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.menu')) setNav(false);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && navBar.classList.contains('open')) {setNav(false);menu.focus();}
+  });
   var nav = $('#nav'), themed = $$('[data-theme]'), pins = $$('[data-pin]'), trellis = $('#trellis'), heroInner = $('.hero__inner');
   var lastY = window.scrollY, vel = 0, navTheme = '', lastT = performance.now();
 
+  var scheduled = false, tickerVisible = false;
+  function requestLayout() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(loop);
+  }
   function measure() {
+    requestLayout();
     if (conv) conv.measure();
     if (journey) journey.measure();
     tickers.forEach(function (t) { t.w = t.tracks[0].offsetWidth; });
@@ -340,14 +367,15 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
   function loop(now) {
-    requestAnimationFrame(loop);
+    scheduled = false;
+    if (tickerVisible && !reduced) requestLayout();
     var y = window.scrollY, vh = window.innerHeight, dt = Math.min(50, now - lastT); lastT = now;
     var dy = y - lastY; lastY = y;
     vel = lerp(vel, dy, 0.12);
 
     // nav: hide on the way down, flip colours over light sections
     nav.classList.toggle('is-stuck', y > 40);
-    if (Math.abs(dy) > 2) nav.classList.toggle('is-hidden', dy > 0 && y > vh * 0.6);
+    if (Math.abs(dy) > 2 && !nav.classList.contains("open")) nav.classList.toggle('is-hidden', dy > 0 && y > vh * 0.6);
     var theme = 'dark';
     for (var i = 0; i < themed.length; i++) {
       var r = themed[i].getBoundingClientRect();
@@ -363,15 +391,15 @@
     }
 
     // hero drifts back as you leave it
-    if (heroInner && y < vh * 1.2) {
-      var hp = clamp(y / vh);
+    if (heroInner && y < heroInner.offsetHeight * 1.4) {
+      var hp = clamp(y / Math.max(vh,heroInner.offsetHeight));
       heroInner.style.transform = 'translate3d(0,' + hp * 90 + 'px,0) scale(' + (1 - hp * 0.06) + ')';
       heroInner.style.opacity = 1 - hp * 1.25;
     }
 
     // tickers: constant drift, pushed by scroll velocity
     tickers.forEach(function (t) {
-      if (!t.w) return;
+      if (!t.w || !tickerVisible) return;
       t.x = (t.x + t.dir * (dt * 0.045 + vel * 0.9)) % t.w;
       if (t.x < 0) t.x += t.w;
       var tx = 'translate3d(' + -t.x + 'px,0,0) skewX(' + clamp(vel * -0.18, -9, 9) + 'deg)';
@@ -381,7 +409,7 @@
     pins.forEach(function (pin) {
       var r = pin.getBoundingClientRect();
       if (r.bottom < -vh || r.top > vh * 2) return;
-      var p = clamp(-r.top / (r.height - vh));
+      var p = innerHeight <= 600 || r.height <= vh ? 1 : clamp(-r.top / (r.height - vh));
       if (pin.dataset.pin === 'converge' && conv) conv.update(p);
       if (pin.dataset.pin === 'convoy' && journey) journey.update(p);
     });
@@ -402,14 +430,19 @@
       }
     }
   }
-  requestAnimationFrame(loop);
+  window.addEventListener('scroll', requestLayout, {passive: true});
+  new ResizeObserver(requestLayout).observe(document.body);
+  new IntersectionObserver(function(entries) {
+    tickerVisible = entries[0].isIntersecting;
+    requestLayout();
+  }).observe($('.ticker'));
 
   /* ---------- Trellis loop: seven stages, cycling while in view ---------- */
   var loopEl = $('#loop');
   if (loopEl) {
     var lNodes = $$('.loop__node', loopEl), lLegend = $$('#loopLegend li'), lArc = $('#loopArc'), lRunner = $('#loopRunner');
     var lCore = $('.loop__core', loopEl), lNum = $('#loopNum'), lTitle = $('#loopTitle'), lText = $('#loopText');
-    var N = lNodes.length, lStep = 0, lSeen = false, lTimer = null;
+    var N = lNodes.length, lStep = 0, lTimer = null;
     var showStage = function (step) {
       // step 0..N-1 lights a stage; step N closes the loop back onto the first stage
       var i = step % N, closing = step === N;
@@ -423,20 +456,27 @@
         lRunner.style.transform = 'rotate(' + (90 + step * 360 / N) + 'deg)';
       }
       lNodes.forEach(function (n, k) { n.classList.toggle('is-on', k === i); n.classList.toggle('is-done', closing || k < i); });
-      lLegend.forEach(function (n, k) { n.classList.toggle('is-on', k === i); });
+      lLegend.forEach(function (n, k) { n.classList.toggle('is-on', k === i); $('button',n).setAttribute('aria-pressed', String(k===i)); });
       lNum.textContent = ('0' + (i + 1)).slice(-2) + ' / 0' + N;
       lTitle.textContent = lNodes[i].dataset.title;
-      lText.textContent = closing ? 'And the loop starts again, from what was learned.' : lNodes[i].dataset.text;
+      lText.textContent = closing ? 'Recheck the next payout for the same issue.' : lNodes[i].dataset.text;
       lCore.classList.remove('swap'); lCore.getBoundingClientRect(); lCore.classList.add('swap');
     };
     var tickLoop = function () { lStep = lStep >= N ? 0 : lStep + 1; showStage(lStep); };
-    var runLoop = function () { clearInterval(lTimer); if (!reduced) lTimer = setInterval(tickLoop, 2600); };
-    var pick = function (k) { lStep = k; showStage(k); runLoop(); };
+    var paused = reduced, cycle = $('#cycle');
+    var runLoop = function () {
+      clearInterval(lTimer);
+      cycle.textContent = paused ? 'Play example' : 'Pause example';
+      if (!paused) lTimer = setInterval(tickLoop, 3900);
+    };
+    cycle.onclick = function () { paused = !paused; runLoop(); };
+    var pick = function (k) { paused = true; lStep = k; showStage(k); runLoop(); };
     lNodes.forEach(function (n, k) { n.addEventListener('click', function () { pick(k); }); });
     lLegend.forEach(function (n, k) { n.addEventListener('click', function () { pick(k); }); });
+    cycle.textContent = paused ? 'Play example' : 'Pause example';
     showStage(0);
     new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { if (!lSeen) { lSeen = true; showStage(0); } runLoop(); } else clearInterval(lTimer);
+      if (es[0].intersectionRatio >= 0.35) runLoop(); else clearInterval(lTimer);
     }, { threshold: 0.35 }).observe(loopEl);
   }
 
@@ -452,7 +492,7 @@
   /* ---------- Magnetic buttons ---------- */
   if (finePointer && !reduced) {
     $$('.magnetic').forEach(function (el) {
-      var strength = el.classList.contains('cta__btn') ? 0.35 : 0.22;
+      var strength = 0.22;
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
         el.style.transition = 'transform 0.15s';
