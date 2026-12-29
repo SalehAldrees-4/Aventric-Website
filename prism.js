@@ -42,9 +42,13 @@
     art+='</g>';
   });
   host.innerHTML=art+'</svg>';
+  const reveal = new IntersectionObserver(([entry]) => {
+    host.classList.toggle('in', entry.isIntersecting);
+  });
+  reveal.observe(host);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(matchMedia('(pointer:fine)').matches){
-    const hero = document.querySelector('.hero');
+    const hero = host.closest('.cta');
     hero.addEventListener('pointermove',e=>{
       host.style.setProperty('--tilt', (e.clientX/innerWidth-.5)*16+'deg');
       host.style.setProperty('--lift', (.5-e.clientY/innerHeight)*16+'deg');
