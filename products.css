@@ -143,7 +143,7 @@ html.silver .solution [data-trellis]{
   transition:color .22s
 }
 html.silver .solution [data-trellis] svg{color:var(--product);display:block;flex:none;width:1.08em;height:1.08em}
-html.silver .solution [data-trellis="profit"]{color:#064a33;-webkit-text-stroke:.029em}
+html.silver .solution [data-trellis="profit"]{color:#064a33;--pixel-stroke:.029em}
 @container trellis (max-height:360px){
   .solution[data-kind="trellis"] .drop-details{gap:4px}
   .solution[data-kind="trellis"] p{font-size:clamp(14px,4.25cqw,16px)}
