@@ -1,0 +1,289 @@
+/* Keep the original wordmarks and white page. Reserve the moving metal
+   for the selector, the service preview and the interactive objects. */
+.silver .entry-wall{background:var(--sheet)}
+.silver .instrument,.silver .silver-track{pointer-events:none;display:block}
+.silver :is(#scope,#products) .scope-title{
+  grid-template-columns:54% 43%;grid-template-rows:auto auto;column-gap:3%;row-gap:1.5rem;
+  align-items:center;margin-bottom:clamp(28px,5.6svh,96px)
+}
+.silver :is(#scope,#products) .scope-title h2{
+  grid-column:1;grid-row:1;align-self:end;
+  font-size:min(5.48vw,9svh,124px);
+  letter-spacing:-.052em;line-height:1.06
+}
+.silver :is(#scope,#products) .scope-title h2 span{display:inline}
+.silver :is(#scope,#products) .scope-title p{
+  grid-column:1;grid-row:2;align-self:start;max-width:30em;
+  font-size:clamp(17px,min(1.52vw,2.7svh),30px);
+  text-wrap:pretty;line-height:1.47;letter-spacing:-.021em
+}
+.silver .instrument{
+  grid-column:2;grid-row:1/3;justify-self:center;width:min(100%,60svh);height:auto;
+  aspect-ratio:2/1.08;filter:drop-shadow(0 17px 15px #0e1f5515)
+}
+.silver #scope .timeline button,.silver #products .shelves a{
+  padding-block:clamp(20px,3.8svh,70px)
+}
+.silver .desk :is(#scope,#products){
+  background:transparent;overflow:visible;
+}
+.silver .desk .scope-title{position:relative}
+.silver .instrument{position:relative;z-index:2;transform-origin:50% 50%}
+.silver .desk .scope-title h2{--in:var(--head-in,1)}
+.silver .desk .scope-title p{--in:var(--description-in,1)}
+.silver .desk :is(.timeline,.shelves){--in:var(--first-in,1)}
+.silver .desk :is(.timeline,.shelves)>:nth-child(2){--in:var(--second-in,1)}
+.silver .desk .section-jumps{--in:var(--cue-in,1)}
+.silver .desk :is(.scope-title h2,.scope-title p,.timeline,.shelves,.timeline button:nth-child(2),.shelves a:nth-child(2),.section-jumps){
+  opacity:var(--in,1);translate:0 calc(16px * (1 - var(--in,1)))
+}
+.silver #scope .timeline em:after,.silver #products .shelves .jump:after{content:none}
+.silver #scope .timeline em,.silver #products .shelves .jump{
+  position:relative;
+  background:linear-gradient(currentColor,currentColor) left bottom / 0 1px no-repeat;
+  transition:background-size .38s var(--ease),color .23s
+}
+.silver #scope .timeline button:is(.show-form,:hover,:focus-visible) em,
+.silver #products .shelves a:is(.show-form,:hover,:focus-visible) .jump{background-size:100% 1px}
+.silver #scope .timeline button:hover span{text-decoration:none}
+.silver #products .shelves a:is(:hover,:focus-visible) .jump{color:var(--tone)}
+.silver #nav,.silver #nav.compact{
+  padding-block:clamp(11px,1.55svh,18px);
+  transition:background .3s,padding .4s var(--ease),box-shadow .3s
+}
+.silver #nav.compact{padding-block:9px}
+.silver #nav .cta,.silver #contact .cta{box-shadow:0 3px 9px #13217a15;min-height:42px;transition:background .28s,box-shadow .28s,translate .25s var(--ease)}
+.silver #nav .cta:is(:hover,:focus-visible),.silver #contact .cta:is(:hover,:focus-visible){box-shadow:0 5px 13px #13217a22}
+.silver #links a{transition:color .24s}
+.silver #links a:after{bottom:-5px;transform-origin:center;transition:transform .33s var(--ease)}
+.silver #links a:hover{color:var(--navy)}
+.silver:not(.still) #nav .cta:hover,.silver:not(.still) #contact .cta:hover{translate:0 -1.5px}
+@keyframes lift-machine{from{scale:.945;translate:0 15px}to{scale:1;translate:0 0}}
+@keyframes open-line{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .silver:not(.still) #loop,.silver:not(.still) #route,.silver:not(.still) #diagram{
+      animation:lift-machine linear both;animation-timeline:view();animation-range:entry 0% entry 87%
+    }
+    .silver:not(.still) #diagram{animation-name:open-line}
+  }
+}
+.silver{
+  --mercury:radial-gradient(ellipse at 33% 20%,#fff 3%,#e0e5f5 17%,#a1aacb 25%,#171e43 32%,#3946a6 37%,#b4c4ff 41%,#fafbff 49%,#dae1f2 58%,#737c98 64%,#141b4a 69%,#b6c6f8 77%,white 86%);
+  --edge-light:linear-gradient(128deg,#eff3ff,#fff 7%,#414c6b 11%,#0b102b 12%,#a7afc7 14%,#fff 16%,#e9effd 21%,#8c98bc 27%,#fff 34%,#162052 41%,#586fcf 43%,#edf2ff 46%,#a7adbd 48%,#fff 54%,#111635 59%,#cbd9ff 63%,#fcfdff 73%,#a9b0c8 77%,#18234c 83%,#afc8ff 89%,white 96%);
+}
+@keyframes metal-pan{from{background-position:15% 16%}to{background-position:85% 50%}}
+.silver .silver-track{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.silver #loop{isolation:isolate}
+.silver .loop__track{display:none}
+.silver .loop__arc{stroke-width:4}
+.silver #routeLot:before{background:var(--mercury);background-size:165% 150%;animation:metal-pan 3.7s ease-in-out infinite alternate}
+.silver #routeLot:after{content:"";position:absolute;width:4px;height:4px;translate:-50% -50%;border-radius:50%;background:#392575}
+.silver .is-hazard #routeLot:after{background:#ff942b}
+.silver .near :is(.report,.review,.phone){position:relative;isolation:isolate}
+.silver .near :is(.report,.review,.phone):before{
+  content:"";position:absolute;inset:-.24em;border-radius:inherit;pointer-events:none;
+  background:var(--edge-light);background-size:225% 180%;
+  background-position:calc(15% + var(--p)*80%) 50%;
+  padding:.29em;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  transition:background-position 1s var(--ease)
+}
+.silver .near .phone:before{inset:-.54em;padding:.29em}
+.silver .face:hover .near :is(.report,.review,.phone):before{background-position:87% 20%}
+.silver .face .follow{background:#f5f7ff;color:var(--navy);box-shadow:0 8px 32px #111d4821}
+.silver .face .follow:before{
+  content:"";position:absolute;inset:-4px;border-radius:inherit;pointer-events:none;
+  background:var(--edge-light);background-size:260% 160%;
+  padding:5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:metal-pan 3s ease-in-out infinite alternate
+}
+.silver .near{transition:translate .6s var(--ease)}
+.silver:not(.still) .over .near{translate:-1% -2%}
+.silver:not(.still) .case .over .far{translate:1% 2%}
+.silver .far{transition:translate .85s var(--ease)}
+.silver .closing-mark:before{
+  content:"";position:absolute;inset:79% 23% 14%;z-index:-1;
+  background:radial-gradient(ellipse closest-side,#19295c14,transparent)
+}
+.silver.still :is(.near,.far,.follow:before,.instrument,#routeLot:before){animation:none!important;transition:none!important}
+@media(max-width:760px){
+ .silver :is(#scope,#products) .scope-title{grid-template-columns:53% 47%;column-gap:0;row-gap:2.65svh;margin-bottom:4.5svh}
+ .silver :is(#scope,#products) .scope-title h2{font-size:clamp(31px,10.24vw,70px);align-self:center;line-height:1.01}
+ .silver :is(#scope,#products) .scope-title h2 span{display:block}
+ .silver :is(#scope,#products) .scope-title p{grid-column:1/-1;font-size:clamp(16px,4.36vw,22px);max-width:34em}
+ .silver .instrument{grid-column:2;grid-row:1;aspect-ratio:2 / 1.15;width:100%;filter:drop-shadow(0 9px 9px #14256c19)}
+ .silver #scope .timeline button,.silver #products .shelves a{padding-block:3svh}
+}
+@media(max-height:725px) and (min-width:761px){
+ .silver #scope .timeline button,.silver #products .shelves a{padding-block:2.7svh}
+ .silver :is(#scope,#products) .scope-title{row-gap:1rem}
+}
+/* Keep native control behaviour, including
+   directional keys, touch dragging and high-contrast operating system UI. */
+@media(forced-colors:none){
+ .silver input[type=range]{
+   --rail:linear-gradient(to right,var(--tone,#17694b) var(--level),#c6d4d1 var(--level));
+   -webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;height:38px;
+ }
+ .silver #panel[data-demo] input[type=range]{--tone:var(--navy)}
+ .silver #trellis input[type=range],.silver #panel:not([data-demo]) input[type=range]{--tone:#17694b}
+ .silver input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:8px;background:var(--rail)}
+ .silver input[type=range]::-moz-range-track{height:6px;border-radius:8px;background:var(--rail)}
+ .silver input[type=range]::-webkit-slider-thumb{
+   -webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;
+   background:var(--tone,#17694b);border:2px solid white;
+   box-shadow:0 1px 5px #103c292b;transition:transform .18s
+ }
+ .silver input[type=range]::-moz-range-thumb{
+   width:23px;height:23px;border-radius:50%;background:var(--tone,#17694b);
+   border:2px solid white;box-shadow:0 1px 5px #103c292b
+ }
+ .silver:not(.still) input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
+}
+
+/* A persistent way out of the terminal, even as it becomes the logo. */
+.silver #skipEntry{
+  bottom:max(18px,3.2svh,env(safe-area-inset-bottom));opacity:1;min-height:44px;
+  padding:10px 18px;color:var(--navy);border:1px solid #19279a42;
+  border-radius:12px;background:var(--sheet);font:500 15px/1.35 var(--font);
+  transition:background .22s,border-color .22s
+}
+.silver #skipEntry:is(:hover,:focus-visible){border-color:var(--navy);background:#f4f5ff;text-decoration:none}
+.silver #entry button:focus-visible{outline:2px solid var(--navy);outline-offset:5px}
+.start-hint{display:none}
+.silver .start-hint{
+  display:flex;gap:.85em;align-items:center;position:absolute;left:var(--edge);
+  bottom:max(18px,3.2svh,env(safe-area-inset-bottom));height:44px;
+  font-size:14px;letter-spacing:-.012em;color:#39405a;opacity:var(--fade)
+}
+.silver .start-hint .drag-dot{border-color:#19279a66;transform:scale(.88)}
+.silver #entry.started .start-hint,.silver.still #entry .drag-dot{display:none}
+@media(max-height:460px){.silver .start-hint{display:none}}
+
+/* The two categories stay in the header. Inside each overview,
+   two directional links lead further down that category's page. */
+.silver .desk :is(#scope,#products) .scope-title{margin-bottom:clamp(22px,4svh,64px)}
+.section-jumps{display:none}
+.silver .section-jumps{
+  display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(26px,2.7vw,52px);
+  margin-top:clamp(12px,2.1svh,38px)
+}
+.silver .section-jumps a{
+  display:inline-flex;align-items:center;gap:.52em;min-height:44px;
+  font-size:clamp(15px,1.17vw,21px);font-weight:500;letter-spacing:-.018em;
+  color:var(--navy);text-underline-offset:.3em;text-decoration-thickness:1px
+}
+.silver .section-jumps svg{width:1em;height:1em;transition:transform .28s var(--ease)}
+.silver .section-jumps a:is(:hover,:focus-visible){text-decoration-line:underline}
+.silver .section-jumps a:is(:hover,:focus-visible) svg{transform:translateY(3px)}
+.silver #links a:not([aria-current]):hover:after{transform:scaleX(0)}
+@media(min-width:761px) and (max-width:860px){
+  .silver #nav,.silver #nav.compact{gap:1.25vw;padding-inline:2vw}
+  .silver #links{gap:1.22vw}
+  .silver #nav .brandname{font-size:18px}
+  .silver #nav .cta{padding-inline:.82em;font-size:12px}
+}
+@media(max-width:760px){
+  .silver .desk :is(#scope,#products) .scope-title{margin-bottom:3.1svh}
+  .silver .section-jumps{margin-top:1.35svh;gap:0 6vw}
+  .silver .section-jumps a{font-size:clamp(14px,3.9vw,17px);gap:.4em}
+  .silver #scope .timeline button,.silver #products .shelves a{padding-block:2.5svh}
+  .silver #links a{min-height:44px;display:flex;align-items:center;width:100%}
+  .silver #nav #links{gap:5px;padding:14px 22px}
+  .silver #links a:after{display:none}
+  .silver #nav .hamb{width:38px;height:44px}
+}
+@media(max-width:375px){
+  .silver #nav .hamb{width:32px}
+}
+
+/* Give the visitor's draft a distinct beginning below the preview notice. */
+.silver #panel #brief{
+  border-top:1px solid var(--rule);margin-top:20px;padding-top:18px;
+  color:var(--type);white-space:pre-wrap
+}
+.silver #panel #edit{min-height:44px;margin-top:12px}
+.silver #panel #draft,.silver #enquiry .pill{border-radius:12px}
+.silver.in-entry #entry{touch-action:pinch-zoom}
+
+/* Keep the two service choices visible, including on the smallest phones. */
+#intentLabel{font-size:15px;font-weight:500;line-height:1.42;margin-top:16px}
+#intentLabel span{font-weight:400;color:var(--copy)}
+#enquiry #intent[role=group]{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+#intent button{
+  font:500 clamp(14px,3.7vw,16px)/1.28 var(--font);letter-spacing:-.02em;
+  padding:10px 6px;min-height:46px;border:1px solid #b6bccd;border-radius:10px;
+  background:white;color:var(--type);transition:color .16s,border-color .16s,background .16s
+}
+#intent button:is(:hover,:focus-visible){border-color:var(--navy);color:var(--navy)}
+#intent button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white}
+#intent button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media(max-width:360px){
+  #enquiry #intent[role=group]{grid-template-columns:1.18fr 1fr;gap:6px}
+  #intent button{font-size:13px;padding-inline:2px}
+  #panel article:has(#enquiry){padding-inline:17px}
+}
+
+/* Both categories share a single, unpinned What to expect section. */
+#process.expectations{
+  height:auto;min-height:0;border-block:1px solid var(--rule)
+}
+.expectations .station{
+  position:relative;height:auto;min-height:0;
+  padding-block:clamp(92px,12svh,160px) clamp(56px,8svh,104px);
+  gap:clamp(26px,4.1svh,58px)
+}
+.process-head{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+.expectations .station .eyebrow{display:block;margin-bottom:.8em;grid-column:1/-1}
+#phase-playback{
+  display:grid;place-items:center;width:44px;height:44px;color:var(--navy);
+  border-radius:50%;touch-action:manipulation;justify-self:end
+}
+#phase-playback svg{width:40px;height:40px}
+#phase-playback .phase-play,#phase-playback.held .phase-pause,.still #phase-playback .phase-time{display:none}
+#phase-playback.held .phase-play{display:block}
+#phase-playback:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media(hover:hover){
+  #phase-playback:hover{background:#19279a0a}
+  .expectations .phases button:not([aria-pressed=true]):hover strong{color:#4b5583}
+}
+.expectations h2{font-size:clamp(42px,min(5.3vw,8.6svh),112px)}
+.expectations .process-grid{grid-template-columns:44% 51%;gap:5%}
+.expectations .phases{display:grid;grid-auto-rows:1fr}
+.expectations .phases button{
+  opacity:1;display:grid;align-content:center;align-items:baseline;
+  grid-template-columns:clamp(32px,2.9vw,62px) 1fr;row-gap:.38em;
+  padding:clamp(12px,1.65svh,24px) 0 clamp(12px,1.65svh,24px) clamp(16px,2.1vw,44px)
+}
+.expectations .phases small{padding:0;width:auto;font-size:clamp(12px,1vw,19px)}
+.expectations .phases strong{
+  font-size:clamp(22px,min(2.12vw,3.45svh),48px);letter-spacing:-.039em;
+  line-height:1.16;transition:color .25s
+}
+/* The number, title, description and diagram advance as one step. */
+.silver #process .phases button :is(small,strong,i){transition:color .38s ease}
+.silver #process .phases button[aria-pressed=false] small{color:#666d80}
+.silver #process .phases button[aria-pressed=true] :is(small,strong,i){color:var(--navy)}
+.expectations .phases span{display:block;opacity:1;grid-column:2;max-width:44ch}
+.expectations .phases i{
+  display:block;padding:0;overflow:visible;font-size:clamp(16px,1.23vw,25px);
+  line-height:1.46;letter-spacing:-.013em;text-wrap:pretty
+}
+.expectations .phases i:before{display:none}
+.expectations #diagram{height:min(40svh,29vw);min-height:220px}
+@media(max-width:760px){
+  .expectations .station{gap:18px;padding-block:84px 42px}
+  .expectations .station .eyebrow{margin-bottom:.4em}
+  .expectations .station h2{font-size:clamp(27px,9.4vw,54px)}
+  .expectations .process-head{column-gap:5px}
+  #phase-playback svg{width:34px;height:34px}
+  .expectations .process-grid{display:flex;flex-direction:column;gap:18px}
+  .expectations #diagram{order:-1;height:min(21svh,46vw);min-height:115px}
+  .expectations .phases{grid-auto-rows:auto;border:0}
+  .expectations .phases:before{display:none}
+  .expectations .phases button{grid-template-columns:29px 1fr;padding:12px 0;row-gap:5px;position:relative}
+  .expectations .phases button+button{border-top:1px solid var(--rule)}
+  .expectations .phases strong{font-size:clamp(20px,5.3vw,26px)}
+  .expectations .phases span{max-width:unset}
+  .expectations .phases i{font-size:clamp(14px,3.86vw,17px);line-height:1.39}
+}

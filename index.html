@@ -1,264 +1,199 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="preparing">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aventric — Solutions built for hospitality</title>
-  <meta name="description" content="Aventric is a technology company building solutions for the hospitality business: Trellis, decision intelligence for restaurant groups, and Convoy, for food safety, hazard control and traceability." />
-  <meta name="theme-color" content="#0D0D14" />
-  <link rel="canonical" href="https://aventric.io/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://aventric.io/" />
-  <meta property="og:title" content="Aventric — Solutions built for hospitality" />
-  <meta property="og:description" content="A technology company building solutions for the hospitality business: Trellis and Convoy." />
-  <meta property="og:image" content="https://aventric.io/assets/og.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml" />
-  <script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19279a">
+<meta name="description" content="Aventric is a Saudi software company in Riyadh. Explore AI-powered automation, data intelligence and our SaaS products for food and hospitality.">
+<title>Aventric — Custom Solutions and SaaS Products</title>
+<link rel="canonical" href="https://aventric.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aventric.io/">
+<meta property="og:site_name" content="Aventric">
+<meta property="og:title" content="Aventric — Custom Solutions and SaaS Products">
+<meta property="og:description" content="Business logic, engineered. Explore AI-powered automation, data intelligence and Trellis for restaurant groups.">
+<meta property="og:image" content="https://aventric.io/assets/og.png?v=35">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aventric — Business logic, engineered. Custom Solutions and SaaS Products.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dialogs.css">
+<link rel="stylesheet" href="studio.css">
+
+<script defer src="site.js?v=35"></script>
+<script defer src="app.js?v=35"></script>
+<script defer src="deck.js?v=35"></script>
+<script defer src="lettering.js"></script>
+<script defer src="chrome.js?v=22"></script>
+<script defer src="alloy.js?v=23"></script>
+<script defer src="mercury.js?v=33"></script>
+<script defer src="examples.js?v=35"></script>
+<script defer src="trellis.js?v=35"></script>
+<script defer src="opening.js?v=35"></script>
+<link rel="stylesheet" href="trace.css?v=32">
+<script defer src="brief.js?v=35"></script>
+<link rel="stylesheet" href="form.css">
+<link rel="stylesheet" href="opening.css">
+<link rel="stylesheet" href="chrome.css?v=9">
+<link rel="stylesheet" href="silver.css?v=8">
+<link rel="stylesheet" href="pathways.css?v=25">
+<link rel="stylesheet" href="alloy.css?v=34">
+<link rel="stylesheet" href="deck.css?v=23">
+<link rel="stylesheet" href="pixel.css?v=22">
+<link rel="stylesheet" href="products.css?v=35">
+<link rel="preload" as="style" href="trellis.css?v=33">
+<link rel="stylesheet" href="examples.css?v=35">
 </head>
 <body>
-
-<!-- Intro curtain -->
-<div class="intro" aria-hidden="true">
-  <div class="intro__row">
-    <span class="intro__word"><svg class="brand__mark" viewBox="525.8 605.8 948.4 788.4" aria-hidden="true"><path d="M1223.75 605.86 888.39 983.95 525.84 1392.33 766.67 605.86ZM1474.16 1394.14 888.39 983.95h460.7Z" /></svg>aventric</span>
-    <span class="intro__count"><b id="introCount">000</b></span>
+<div id="entry" role="dialog" aria-modal="true" aria-label="Aventric introduction" hidden>
+  <div class="entry-wall"></div>
+  <div class="entry-brand"><img src="mark-navy.svg" alt="">aventric</div>
+  <div class="entry-matter">
+    <canvas id="metal" aria-hidden="true"></canvas>
+    <div class="entry-info">
+      <div class="entry-head"><i></i><i></i><i></i>aventric.io</div>
+      <div class="entry-body" role="img" aria-label="aventric start. Custom Solutions. SaaS Products.">
+        <div class="entry-command"><b aria-hidden="true">›</b><span><span class="command-name">aventric</span><span class="command-verb"> start</span></span><i class="caret"></i></div>
+        <div class="entry-result"><span>Custom Solutions</span></div>
+        <div class="entry-result"><span>SaaS Products</span></div>
+      </div>
+    </div>
+    <button type="button" id="execute" aria-label="Run Aventric intro">Run<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M18 1.5v7.2a2 2 0 0 1-2 2H2m4-4-4 4 4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <div class="intro__bar"><i></i></div>
+  <span class="start-hint" aria-hidden="true"><span class="drag-dot"><i></i></span>Scroll to start</span>
+  <button type="button" id="skipEntry">Skip intro</button>
 </div>
-
-<header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Aventric home">
-    <svg class="brand__mark" viewBox="525.8 605.8 948.4 788.4" aria-hidden="true"><path d="M1223.75 605.86 888.39 983.95 525.84 1392.33 766.67 605.86ZM1474.16 1394.14 888.39 983.95h460.7Z" /></svg>
-    <span class="brand__word">aventric</span>
-  </a>
-  <nav class="nav__links" aria-label="Primary">
-    <a href="#trellis"><i>01</i>Trellis</a>
-    <a href="#convoy"><i>02</i>Convoy</a>
-    <a href="#approach"><i>03</i>Approach</a>
-  </nav>
-  <a class="btn btn--nav magnetic" href="#contact"><span>Book a demo</span></a>
+<a href="#top" class="skip">Skip to categories</a>
+<header id="nav">
+ <a class="brandname" href="#top" aria-label="Aventric home"><img alt="" src="mark-navy.svg">aventric</a>
+ <nav id="links" aria-label="Main"><a href="#services">Custom Solutions</a><a href="#products">SaaS Products</a></nav>
+ <button class="cta" data-action="contact">Start a conversation</button>
+ <button class="hamb" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
 </header>
-
-<main id="top">
-
-  <!-- HERO -->
-  <section class="hero" data-theme="dark">
-    <canvas class="hero__canvas" id="lattice" aria-hidden="true"></canvas>
-    <div class="hero__shade" aria-hidden="true"></div>
-
-    <div class="hero__inner wrap">
-      <p class="eyebrow hero__eyebrow"><i class="pulse"></i>A technology company for hospitality</p>
-      <h1 class="hero__title" data-split>Built for the business<br /><em>of hospitality.</em></h1>
-      <div class="hero__foot">
-        <p class="hero__sub reveal">Aventric builds solutions for the people who run restaurants, cafés and multi-branch groups. Two so far: Trellis, decision intelligence for restaurant groups, and Convoy, for food safety, hazard control and traceability.</p>
-        <div class="hero__actions reveal">
-          <a class="btn btn--light magnetic" href="#contact"><span>Book a demo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" /></svg></a>
-          <a class="btn btn--line magnetic" href="#systems"><span>See the solutions</span></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero__index wrap">
-      <a href="#trellis"><small>01</small><b>Trellis</b><span>Decision intelligence for restaurant groups</span></a>
-      <a href="#convoy"><small>02</small><b>Convoy</b><span>Food safety, hazard &amp; traceability</span></a>
-      <p><small>HQ</small><b>Riyadh</b><span>Built for Saudi Arabia &amp; the GCC</span></p>
-      <p class="hero__scroll"><span>Scroll</span><i></i></p>
-    </div>
-  </section>
-
-  <!-- MARQUEE -->
-  <section class="ticker" data-theme="navy" aria-label="Trellis and Convoy. Built for hospitality, made in Riyadh.">
-    <div class="ticker__row" data-dir="1" aria-hidden="true"><div class="ticker__track"><span>Trellis</span><span class="o">Built for hospitality</span><span>Convoy</span><span class="o">Made in Riyadh</span></div></div>
-    <div class="ticker__row" data-dir="-1" aria-hidden="true"><div class="ticker__track"><span class="o">Restaurants</span><span>Cafés</span><span class="o">Kitchens</span><span>Multi-branch groups</span></div></div>
-  </section>
-
-  <!-- PROBLEM: pinned scene, noise to decision -->
-  <section class="pin" id="problem" data-theme="light" data-pin="converge">
-    <div class="pin__sticky">
-      <div class="wrap converge">
-        <div class="converge__text">
-          <p class="eyebrow eyebrow--ink">The company</p>
-          <h2 class="h2" data-split>Hospitality is hard to run. We build <em>one solution</em> for each hard part.</h2>
-          <ol class="steps" id="steps">
-            <li class="is-on"><b>The operation</b><span>A hospitality business is hundreds of moving parts, every shift, in every branch.</span></li>
-            <li><b>The company</b><span>Aventric studies how operators really work, and builds only for them.</span></li>
-            <li><b>The solutions</b><span>Each solution takes on one problem and goes deep: Trellis for decisions, Convoy for food safety.</span></li>
-          </ol>
-        </div>
-        <div class="stage" id="stage" aria-hidden="true">
-          <svg class="stage__lines" id="stageLines" preserveAspectRatio="none"></svg>
-          <div class="stage__core" id="stageCore"><img src="assets/logo/mark-white.svg" alt="" /><i></i><i></i></div>
-          <div class="stage__out" id="stageOut">
-            <div class="stage__card stage__card--trellis"><p class="tag">Solution 01</p><b>Trellis</b><span>Decision intelligence for restaurant groups</span></div>
-            <div class="stage__card stage__card--convoy"><p class="tag">Solution 02</p><b>Convoy</b><span>Food safety, hazard &amp; traceability</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SYSTEMS INTRO -->
-  <section class="systems" id="systems" data-theme="light">
-    <div class="wrap">
-      <p class="eyebrow eyebrow--ink reveal">The solutions</p>
-      <h2 class="display" data-split>Two solutions.<br />One industry.</h2>
-      <div class="systems__grid">
-        <a class="syscard syscard--trellis reveal" href="#trellis">
-          <p class="plogo"><svg class="plogo__i" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 4v20M18 4.5v19.5M4 10h20M4 18h20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><rect x="20.8" y="2" width="5.4" height="5.4" rx="1.4" fill="#2FA97C" /></svg><span>trellis</span></p>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10 4v20M18 4.5v19.5M4 10h20M4 18h20" /><rect x="20.8" y="2" width="5.4" height="5.4" rx="1.4" /></svg>
-          <h3>Trellis</h3>
-          <p>Decision intelligence for restaurant groups. Built to connect financial targets to trusted facts, accountable actions and verified outcomes.</p>
-          <span class="syscard__go">Explore Trellis</span>
-        </a>
-        <a class="syscard syscard--convoy reveal" href="#convoy">
-          <p class="plogo"><svg class="plogo__i plogo__i--c" viewBox="0 0 46 32" aria-hidden="true"><g fill="none" stroke-width="4.6" stroke-linecap="round"><path d="M3 14h12c8 0 8-9 16-9h12" stroke="currentColor" /><path class="plogo__c2" d="M3 27h12c8 0 8-9 16-9h12" /></g></svg><span>convoy</span></p>
-          <svg viewBox="0 0 46 32" aria-hidden="true"><path d="M3 14h12c8 0 8-9 16-9h12" /><path d="M3 27h12c8 0 8-9 16-9h12" /></svg>
-          <h3>Convoy</h3>
-          <p>Food safety, hazard control and traceability. Every ingredient followed from supplier to plate.</p>
-          <span class="syscard__go">Explore Convoy</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRELLIS -->
-  <section class="trellis" id="trellis" data-theme="dark">
-    <svg class="trellis__grow" id="grow" aria-hidden="true" preserveAspectRatio="none"></svg>
-    <div class="wrap">
-      <div class="split">
-        <div>
-          <p class="plogo plogo--lg reveal"><svg class="plogo__i" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 4v20M18 4.5v19.5M4 10h20M4 18h20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><rect x="20.8" y="2" width="5.4" height="5.4" rx="1.4" fill="#2FA97C" /></svg><span>trellis</span></p>
-          <p class="eyebrow reveal"><b>01</b>Decision intelligence for restaurant groups</p>
-          <h2 class="h2" data-split>One loop, from financial targets to <em>verified outcomes.</em></h2>
-          <p class="lede reveal">Trellis is built to sit above the systems a restaurant group already runs, turn their data into trusted business facts, and connect those facts to decisions, accountable actions and measured results.</p>
-          <p class="ticks__head reveal">What it is built to do</p>
-          <ul class="ticks reveal">
-            <li>Hold one governed definition for every metric, with its coverage and freshness stated</li>
-            <li>Rank recommendations by financial value, not by how unusual a number looks</li>
-            <li>Give every action an owner, a deadline and a measured outcome</li>
-            <li>Keep a person approving any change to an outside system</li>
-            <li>Fit Saudi and GCC restaurant economics from the start</li>
-          </ul>
-        </div>
-
-        <div class="loopwrap reveal">
-          <div class="loop" id="loop">
-            <svg viewBox="0 0 400 400" aria-hidden="true">
-              <circle class="loop__track" cx="200" cy="200" r="160" />
-              <circle class="loop__arc" id="loopArc" cx="200" cy="200" r="160" pathLength="7" />
-              <g class="loop__runner" id="loopRunner"><circle cx="200" cy="40" r="7" /><circle class="halo" cx="200" cy="40" r="16" /></g>
-            </svg>
-            <button class="loop__node" type="button" style="left:50.00%;top:10.00%" data-title="Financial targets" data-text="Where leadership wants the period to finish." aria-label="Financial targets">01</button><button class="loop__node" type="button" style="left:81.27%;top:25.06%" data-title="Trusted facts" data-text="Sales, costs and settlements, reconciled across your systems." aria-label="Trusted facts">02</button><button class="loop__node" type="button" style="left:89.00%;top:58.90%" data-title="Risks and opportunities" data-text="What is moving you off target, and what is recoverable." aria-label="Risks and opportunities">03</button><button class="loop__node" type="button" style="left:67.36%;top:86.04%" data-title="Recommendations" data-text="Ranked by financial value and feasibility." aria-label="Recommendations">04</button><button class="loop__node" type="button" style="left:32.64%;top:86.04%" data-title="Accountable actions" data-text="Each one with an owner and a deadline." aria-label="Accountable actions">05</button><button class="loop__node" type="button" style="left:11.00%;top:58.90%" data-title="Execution" data-text="Teams act, and leaders see what is late." aria-label="Execution">06</button><button class="loop__node" type="button" style="left:18.73%;top:25.06%" data-title="Verified outcomes" data-text="Measured results, kept separate from estimates." aria-label="Verified outcomes">07</button>
-            <div class="loop__core" aria-live="off">
-              <small id="loopNum">01 / 07</small>
-              <b id="loopTitle">Financial targets</b>
-              <p id="loopText">Where leadership wants the period to finish.</p>
-            </div>
-          </div>
-          <ol class="loop__legend" id="loopLegend"><li>Financial targets</li><li>Trusted facts</li><li>Risks and opportunities</li><li>Recommendations</li><li>Accountable actions</li><li>Execution</li><li>Verified outcomes</li></ol>
-        </div>
-      </div>
-
-      <div class="above reveal">
-        <p>Built to sit above</p>
-        <ul><li>POS</li><li>Delivery aggregators</li><li>Inventory</li><li>Payroll</li><li>Accounting</li><li>Reservations</li></ul>
-        <p>Designed to integrate with them, and replace none of them.</p>
-      </div>
-
-      <figure class="ask">
-        <figcaption class="eyebrow">The question it is built to answer</figcaption>
-        <blockquote id="askQuote">What is preventing us from achieving our financial targets, what are we doing about it, who is accountable, and how much measurable progress have we made?</blockquote>
-      </figure>
-
-      <ul class="asks">
-        <li class="reveal"><small>Position</small><p>Where will we finish this month against target, and with what confidence?</p></li>
-        <li class="reveal"><small>Cause</small><p>Why did margin fall at these branches last week?</p></li>
-        <li class="reveal"><small>Opportunity</small><p>What is the largest recoverable profit right now, and how sure are we?</p></li>
-        <li class="reveal"><small>Trade-off</small><p>What happens to contribution if we raise delivery prices by 5%?</p></li>
-        <li class="reveal"><small>Accountability</small><p>Which committed actions are late, and who owns them?</p></li>
-        <li class="reveal"><small>Proof</small><p>Did last month's menu change actually improve profit?</p></li>
-      </ul>
-
-      <div class="trio">
-        <article class="reveal"><small>Owner and CEO</small><h3>Manage by exception</h3><p>Built to show the projected position against target, the top risks, the decisions waiting for approval and the returns measured so far.</p></article>
-        <article class="reveal"><small>Department leaders</small><h3>Diagnose and decide</h3><p>Operations, finance, culinary and marketing each work from the same facts, with the trade-offs quantified.</p></article>
-        <article class="reveal"><small>Branch teams</small><h3>Execute</h3><p>Today's priorities and the actions assigned to them, and nothing they do not need to act on.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONVOY: pinned horizontal journey -->
-  <section class="pin pin--convoy" id="convoy" data-theme="light" data-pin="convoy">
-    <div class="pin__sticky">
-      <div class="wrap convoy__head">
-        <div>
-          <p class="plogo plogo--lg"><svg class="plogo__i plogo__i--c" viewBox="0 0 46 32" aria-hidden="true"><g fill="none" stroke-width="4.6" stroke-linecap="round"><path d="M3 14h12c8 0 8-9 16-9h12" stroke="currentColor" /><path class="plogo__c2" d="M3 27h12c8 0 8-9 16-9h12" /></g></svg><span>convoy</span></p>
-          <p class="eyebrow eyebrow--ink"><b>02</b>Food safety, hazard &amp; traceability</p>
-          <h2 class="h2" data-split>Every ingredient accounted for. Every hazard <em>caught early.</em></h2>
-        </div>
-        <p class="lede">Convoy follows each lot from supplier to plate, checks it at every control point, and holds it the moment something is off.</p>
-      </div>
-
-      <div class="route" id="route">
-        <div class="route__track" id="routeTrack">
-          <div class="route__line"><i id="routeFill"></i><b id="routeLot"><span>LOT 2291</span></b></div>
-
-          <article class="stop"><i class="stop__node"></i><small>01 · Supplier</small><h3>Received</h3><p>Certificates and delivery documents verified against the order.</p><div class="stop__read"><span>Documents</span><b>Verified</b></div></article>
-          <article class="stop"><i class="stop__node"></i><small>02 · Receiving</small><h3>Checked</h3><p>Core temperature logged at the door before the lot is accepted.</p><div class="stop__read"><span>Core temp</span><b>3.1 °C</b></div></article>
-          <article class="stop"><i class="stop__node"></i><small>03 · Storage</small><h3>Monitored</h3><p>Cold room readings recorded through every shift, not once a day.</p><div class="stop__read"><span>Cold room 2</span><b>3.4 °C</b></div></article>
-          <article class="stop stop--hazard"><i class="stop__node"></i><small>04 · Preparation</small><h3>Hazard flagged</h3><p>Time above the safe limit is caught as it happens and escalated.</p><div class="stop__read"><span>Above 8 °C</span><b>22 min</b></div></article>
-          <article class="stop"><i class="stop__node"></i><small>05 · Service</small><h3>Isolated</h3><p>The affected batch is held and the branches carrying it are notified.</p><div class="stop__read"><span>Branches holding</span><b>3</b></div></article>
-          <article class="stop stop--end"><small>Trace complete</small><h3>Which lot, which branches, which plates.</h3><p>One question, answered in seconds instead of a week of phone calls.</p></article>
-        </div>
-      </div>
-
-      <div class="wrap convoy__caps">
-        <p><b>Safety checks</b>Digital control-point logs your teams complete on shift.</p>
-        <p><b>Hazard control</b>Deviations flagged, escalated and closed with a corrective action.</p>
-        <p><b>Traceability</b>Lot-level chain of custody, forward and back.</p>
-        <p class="convoy__note">Illustrative journey</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- APPROACH -->
-  <section class="approach" id="approach" data-theme="navy">
-    <div class="wrap">
-      <p class="eyebrow reveal"><b>03</b>Approach</p>
-      <h2 class="display" data-split>Built around your operation. Not sold off a shelf.</h2>
-      <ol class="rows">
-        <li class="reveal"><small>01</small><h3>One industry</h3><p>Hospitality is all we build for, so every solution speaks the language of operators.</p></li>
-        <li class="reveal"><small>02</small><h3>People in charge</h3><p>Our solutions inform and recommend. A person approves whatever matters.</p></li>
-        <li class="reveal"><small>03</small><h3>Evidence first</h3><p>Whatever a solution tells you can be traced back to the record behind it.</p></li>
-        <li class="reveal"><small>04</small><h3>Shaped to you</h3><p>Designed and deployed around your real brands, branches, menus, suppliers and teams.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta" id="contact" data-theme="dark">
-    <div class="wrap">
-      <p class="eyebrow reveal"><i class="pulse"></i>Get in touch</p>
-      <h2 class="display" data-split>Let's build it around you.</h2>
-      <p class="lede reveal">Tell us about your brands and branches, and we will walk you through Trellis and Convoy.</p>
-      <a class="cta__btn magnetic reveal" href="mailto:hello@aventric.io"><span>Book<br />a demo</span></a>
-    </div>
-  </section>
-</main>
-
-<footer class="footer" data-theme="dark">
-  <div class="wrap footer__top">
-    <p>Solutions built for the hospitality business.<br />Riyadh, Saudi Arabia.</p>
-    <nav aria-label="Footer"><a href="#trellis">Trellis</a><a href="#convoy">Convoy</a><a href="#approach">Approach</a><a href="mailto:hello@aventric.io">hello@aventric.io</a></nav>
+<main>
+<section id="top" aria-label="Aventric">
+ <div id="services"></div><div id="inside"></div>
+ <div class="desk">
+  <div class="scenery" aria-hidden="true"><canvas id="lightView"></canvas><canvas id="clickView"></canvas></div>
+  <div class="intro-frame"><div class="introduction">
+   <h1 aria-label="Business logic, engineered."><strong>Business logic,</strong> <br class="narrow"><span>engineered.</span></h1>
+   <p>We build intelligent software around how businesses operate, automating complex workflows and turning data into better decisions.</p>
+   <a href="#inside" class="try"><span class="drag-dot" aria-hidden="true"><i></i></span><span id="way">Choose a path or scroll to explore</span></a>
+  </div></div>
+  <div class="paths" role="group" aria-label="Explore Aventric">
+    <button class="enter" type="button" aria-label="Custom Solutions"></button>
+    <button class="enter" type="button" aria-label="SaaS Products"></button>
+    <span class="wedge" aria-hidden="true"></span><span class="wedge" aria-hidden="true"></span>
   </div>
-  <p class="footer__word" id="footWord" aria-hidden="true">aventric</p>
-  <p class="wrap footer__meta"><span>© 2026 Aventric</span><a href="#top">Back to top ↑</a></p>
+  <div class="modebar" role="group" aria-label="Compare opening designs">
+    <button type="button" data-view="liquid" aria-pressed="true"><svg viewBox="0 0 22 22"><path d="M4 4C8 0 10 5 14 5Q21 5 20 11C19 17 13 21 9 20Q5 20 5 15C5 11 0 9 4 4Z"/></svg>Liquid</button>
+    <button type="button" data-view="pixels" aria-pressed="false"><svg viewBox="0 0 22 22"><path d="M2 2h7v7H2zM13 2h7v7h-7zM2 13h7v7H2zM13 13h7v7h-7z"/></svg>Pixels</button>
+  </div>
+  <button type="button" id="revisit" hidden><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8a7 7 0 1 1 .9 4M2 3v5h5"/></svg>Play Chrome intro</button>
+  <div class="report-frame" inert>
+   <section class="story-data" aria-labelledby="compareHeading">
+    <h2 id="compareHeading" tabindex="-1"></h2>
+    <p></p>
+    <div class="choose" role="group">
+     <button type="button"></button>
+     <button type="button"></button>
+     <button type="button"></button>
+    </div>
+    <dl class="breakdown">
+     <div><dt></dt><dd></dd></div>
+     <div><dt></dt><dd></dd></div>
+     <div><dt></dt><dd></dd></div>
+     <div><dt></dt><dd></dd></div>
+    </dl>
+    <div class="journey-links"><button type="button" class="return">Go back</button><button type="button" class="other-demo">Data Intelligence</button><a href="#services" class="onward">Explore more</a></div>
+   </section>
+   <div class="sum" role="status" aria-live="polite" aria-atomic="true"><span></span><b></b><small></small></div>
+  </div>
+  <section id="scope" class="pad" aria-labelledby="serviceTitle">
+   <h2 id="serviceTitle" tabindex="-1">Custom Solutions</h2>
+   <canvas id="mercury" aria-hidden="true"></canvas>
+   <div class="solution-deck" role="group" aria-labelledby="serviceTitle">
+    <div class="solution" data-kind="automation">
+     <div class="drop-details">
+      <h3>AI-Powered Automation</h3>
+      <p>Automate complex workflows across teams and systems with AI built around your business rules.</p>
+      <div class="demo-links" role="group" aria-label="Automation examples"></div>
+     </div>
+    </div>
+    <div class="solution" data-kind="data">
+     <div class="drop-details">
+      <h3>Data Intelligence</h3>
+      <p>Use your data to uncover what drives performance, forecast trends and compare scenarios.</p>
+      <div class="demo-links" role="group" aria-label="Data intelligence examples"></div>
+     </div>
+    </div>
+   </div>
+   <nav class="section-jumps" aria-label="Custom Solutions shortcuts">
+   <a href="#top" class="all-services"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 8H2m5-5-5 5 5 5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>All services</a>
+   <a href="#process">What to expect<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v11m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+ </section>
+ </div>
+</section>
+<section id="process" class="expectations" aria-labelledby="processTitle">
+ <div class="station pad">
+  <div class="process-head">
+   <div class="eyebrow">Custom projects</div>
+   <h2 id="processTitle" class="reveal">What to expect.</h2>
+   <button type="button" id="phase-playback" aria-label="Pause steps" title="Pause steps" aria-controls="phase-list diagram">
+    <svg aria-hidden="true" viewBox="0 0 40 40" fill="none">
+     <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-opacity=".18"/>
+     <circle class="phase-time" cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" transform="rotate(-90 20 20)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+     <path class="phase-pause" d="M17 15v10m6-10v10" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+     <path class="phase-play" d="M17 13.5 27 20l-10 6.5z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>
+    </svg>
+   </button>
+  </div>
+  <div class="process-grid">
+   <div id="phase-list" class="phases" role="group" aria-labelledby="processTitle">
+    <button aria-pressed="true"><small>01</small><strong>Define the challenge</strong><span><i>We follow a task through your systems to find where time, money or information gets lost.</i></span></button>
+    <button aria-pressed="false"><small>02</small><strong>Design the solution</strong><span><i>We map your business rules and design how the software will handle exceptions and approvals.</i></span></button>
+    <button aria-pressed="false"><small>03</small><strong>Test a working pilot</strong><span><i>We build a working version and test it against everyday tasks and unusual requests.</i></span></button>
+    <button aria-pressed="false"><small>04</small><strong>Deploy and refine</strong><span><i>We roll it out, measure the results against your starting point and refine it with your team.</i></span></button>
+   </div>
+   <canvas id="diagram" aria-hidden="true"></canvas>
+  </div>
+ </div>
+</section>
+<section id="contact" class="pad">
+ <div class="closing-mark" aria-hidden="true"><canvas id="closingMetal"></canvas></div>
+ <div class="eyebrow">Contact Aventric</div>
+ <h2 class="reveal">What would you like<br>to work better?</h2>
+ <p>Tell us about the process, decision or operational challenge you want to improve.</p>
+ <div class="contact-options"><button class="cta" data-action="contact">Start a conversation</button><a href="mailto:hello@aventric.io">hello@aventric.io ↗</a></div>
+</section>
+</main>
+<footer>
+ <div><a class="brandname" href="#top"><img alt="" src="mark-navy.svg">aventric</a><span>Custom Solutions &amp; SaaS Products</span></div>
+ <nav aria-label="Footer"><a href="#services">Custom Solutions</a><a href="#products">SaaS Products</a><a href="#top">Back to top ↑</a></nav><div><span>Riyadh, Saudi Arabia <time></time></span><span>© 2026 Aventric</span><button id="motion">Pause motion</button></div>
 </footer>
-
-<script src="site.js"></script>
+<dialog id="panel" aria-labelledby="heading"><button class="close" aria-label="Close" data-action="close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5" stroke="currentColor" stroke-width="1.8"/></svg></button><article></article></dialog>
+<div id="trellis-host"></div>
+<template id="trellis-layout">
+<link rel="stylesheet" href="trellis.css?v=33">
+<dialog id="play" data-kind="profit" aria-labelledby="caseTitle">
+ <article>
+  <div class="ex-top pix">
+   <button type="button" data-do="exit" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back</button>
+   <span id="caseTitle"></span><span>Sample data</span>
+  </div>
+  <div id="stage"></div>
+  <div id="announcer" class="sr" role="status"></div>
+  <div class="ex-foot pix"><button data-do="about">How Trellis works</button><button data-do="contact">Discuss Trellis</button></div>
+ </article>
+</dialog>
+<dialog id="modal" aria-labelledby="dialogTitle"><button data-do="close" class="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="detail"></div></dialog>
+</template>
 </body>
 </html>

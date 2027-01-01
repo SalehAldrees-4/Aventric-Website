@@ -1,0 +1,55 @@
+/* One type style for the parts of the interface a visitor can operate
+   and the short labels and values that respond to those actions. */
+html.silver :is(
+  .entry-head,#execute,.start-hint,#skipEntry,#revisit,.introduction .try,
+  #links a,.section-jumps a,.try-case,.shelves .jump,.shelves .category,
+  .eyebrow,.plogo small,.case-label,.phases small,.demo-origin,.meta,
+  #intent button,footer nav a,footer time,#motion,
+  .loop__node,#loopNum,#cycle,.trials .cta,.textlink,
+  #simulator output,.calcLine span,#simulator .tools button,
+  .stop small,.stop__read b,.route__line b span,#position,.convoy__caps>span,
+  .contact-options a
+){
+  font-family:var(--pixel);font-weight:var(--pixel-weight);
+  letter-spacing:0;-webkit-text-stroke:var(--pixel-stroke) currentColor;
+  font-variant-numeric:tabular-nums;font-synthesis:none
+}
+/* Preserve the visual hierarchy of the solid business enquiry actions. */
+html.silver :is(#execute,#skipEntry,.start-hint,#revisit,.introduction .try,#links a,.section-jumps a,.shelves .jump){
+  font-size:clamp(1rem,1.21vw,1.375rem)
+}
+html.silver #execute{font-size:1.125rem;padding:12px 22px}
+html.silver .entry-head{color:var(--navy);font-size:clamp(.8125rem,calc(var(--shell)*.027),1rem)}
+html.silver .entry-head i{-webkit-text-stroke:0}
+html.silver :is(.eyebrow,.shelves .category,.demo-origin,.plogo small,.case-label,.stop small,#loopNum,.meta,.convoy__caps>span){
+  font-size:clamp(.9375rem,1.13vw,1.25rem);line-height:1.35;text-transform:none
+}
+html.silver .phases small{font-size:clamp(1rem,1.28vw,1.375rem)}
+html.silver .try-case{font-size:clamp(.9375rem,calc(var(--dia)*.033),1.3125rem)}
+html.silver .try-case svg{width:1em;height:1em}
+html.silver .try-case:hover{text-decoration-thickness:1px}
+html.silver .loop__node{font-size:.875rem}
+html.silver :is(#cycle,#motion,footer time,#intent button,.trials .cta,#simulator .tools button,#position){font-size:clamp(.9375rem,1.12vw,1.2rem)}
+html.silver .calcLine span{font-size:1.08em}
+html.silver :is(#simulator output,.calcLine span,#position,footer time){white-space:nowrap}
+html.silver #contact .contact-options a{font-size:clamp(1rem,1.36vw,1.5rem)}
+html.silver :is(#links a,.try-case,.section-jumps a,#intent button,#skipEntry,#execute){line-height:1.22}
+@media(max-width:900px){
+  html.silver :is(.try-case,#simulator .tools button,.trials .cta,.plogo small,.case-label,.demo-origin){font-size:.875rem}
+  html.silver .demo-links{column-gap:12px}
+  html.silver .try-case{gap:.32em}
+  html.silver #links a{font-size:.9375rem}
+}
+@media(max-width:760px){
+  html.silver #links a{font-size:1.125rem}
+  html.silver :is(.start-hint,#skipEntry,#revisit,.introduction .try,.section-jumps a,.shelves .jump,.shelves .category,.phases small,.eyebrow,#intent button){font-size:.9375rem}
+  html.silver #contact .contact-options a{font-size:.9375rem}
+  html.silver .demo-origin{gap:.75em}
+  html.silver .try-case{font-size:clamp(.875rem,3.75vw,1.0625rem)}
+}
+@media(max-width:380px){
+  html.silver :is(.start-hint,#skipEntry,#revisit,.introduction .try,.section-jumps a,#intent button,.trials .cta,.demo-origin,.plogo small){font-size:.875rem}
+  html.silver .demo-links{column-gap:10px}
+  html.silver .try-case{font-size:.875rem;gap:.25em}
+  html.silver #skipEntry{padding-inline:12px}
+}

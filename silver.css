@@ -1,0 +1,125 @@
+/* The intro and the rest of the page use a single light surface. */
+#closingMetal,.wedge{display:none}
+.silver{--sheet:#fcfcfe;--type:#10152c;--copy:#464e65;--rule:#18296524;--accent:#19279a;--mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+.silver body,.silver #top,.silver .desk,.silver #scope,.silver #work,.silver #products,.silver #process,.silver #contact,.silver footer{background:var(--sheet);color:var(--type)}
+.silver #nav{color:var(--type)}
+.silver #nav.compact{background:#fffefef0;box-shadow:0 7px 32px -7px #18245122,inset 0 0 0 1px #1c27471f}
+.silver .brandname{color:var(--navy)}
+.silver .brandname img{filter:brightness(0) saturate(100%) invert(13%) sepia(94%) saturate(2991%) hue-rotate(235deg) brightness(85%)}
+.silver .hamb i{background:var(--navy)}
+.silver #nav .cta,.silver #contact .cta{color:white;background:var(--navy);box-shadow:inset 0 1px 2px #ffffff38,0 2px 1px #0c175c,0 4px 10px #15258314;border-radius:13px}
+.silver #nav .cta:hover,.silver #contact .cta:hover{background:#112089}
+.silver .intro-frame{position:absolute;inset:0}
+.silver .introduction{inset:0;height:100dvh;width:100%;transform:none;text-align:center;color:var(--type);pointer-events:none}
+.silver .introduction h1{position:absolute;inset:20% 3% auto;transform:translateY(-50%);font-size:min(4.57vw,6.84svh);font-weight:400;letter-spacing:-.059em;line-height:1.075}
+.silver .introduction h1 strong{font-weight:400;letter-spacing:inherit}
+.silver .introduction h1 span{color:var(--navy)}
+.silver .introduction h1 br{display:none}
+.silver .introduction p{position:absolute;width:min(46vw,66svh,960px);max-width:none;inset:80% 0 auto;transform:translateY(-50%);color:var(--copy);text-wrap:balance;margin:0 auto;font-size:clamp(16px,min(1.28vw,2.12svh),23px);line-height:1.58;letter-spacing:-.013em}
+.silver .introduction .try,.silver #revisit{position:absolute;inset:auto auto max(19px,3.5svh) var(--edge);height:44px;transform:none;font-weight:400;font-size:clamp(14px,1.08vw,21px);letter-spacing:-.016em;background:none;color:#39405a;border:0;padding:0}
+.silver #revisit{left:auto;right:var(--edge)}
+.silver .introduction .try:hover,.silver #revisit:hover{color:var(--accent)}
+.silver .drag-dot{border-color:#19279a66;transform:scale(.88)}
+.silver .try:hover .drag-dot{color:#fff;background:#19279a}
+.silver .wedge{display:block;position:absolute;pointer-events:auto;clip-path:polygon(36% 22%,67% 22%,24% 80%,20% 80%);cursor:pointer}
+.silver .wedge:last-child{clip-path:polygon(41% 49%,72% 45%,81% 81%)}
+.silver .enter:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.silver #lightView,.silver #liquidView{display:none}
+.silver .report-frame{color:var(--type)}
+.silver .story-data p,.silver .breakdown dt{color:var(--copy)}
+.silver .breakdown dd,.silver .story-data h2{color:var(--type)}
+.silver .sum{color:white}
+.silver .choose{background:#e8ebf6;box-shadow:inset 0 0 0 1px #abb8d744}
+.silver .choose button{color:#172153}
+.silver .choose button:hover{background:#ffffffb3}
+.silver .choose [aria-pressed=true]{background:var(--navy);color:white}
+.silver .breakdown div,.silver .journey-links button,.silver .journey-links a{border-color:#18296533}
+.silver .return:hover{background:#18296512}
+.silver .journey-links{color:var(--accent)}
+.silver.still .report-frame{background:var(--sheet)}
+.silver .eyebrow,.silver #contact .eyebrow{font:400 clamp(13px,1.04vw,19px)/1.45 var(--mono);letter-spacing:-.018em;color:#283c90;text-transform:none}
+.silver h2,.silver #scope .scope-title h2{font-weight:400;letter-spacing:-.053em;line-height:1.12}
+.silver #scope .scope-title h2{font-size:clamp(42px,min(5.35vw,8.9svh),120px)}
+.silver #scope .scope-title p,.silver #scope .timeline small,.silver .work-intro p,.silver #contact p{color:var(--copy);font-weight:400;letter-spacing:-.015em;line-height:1.6}
+.silver #scope .timeline,.silver #scope .timeline button,.silver #work,.silver #products,.silver #process,.silver footer,.silver footer>div:last-child{border-color:var(--rule)}
+.silver #scope .timeline em,.silver #scope .timeline button:hover span,.silver #products em{color:var(--accent)}
+.silver #scope .timeline button:hover{background:#1c3d9705}
+.silver #work{padding-bottom:8svh}
+.silver .work-intro h2{font-size:clamp(40px,4.9vw,104px)}
+.silver .case .face{box-shadow:0 19px 64px -30px #1b24442e;border:1px solid #1c1f4110}
+.silver #stack .case:first-child .face{background:#def4f6}
+.silver #stack .case:nth-child(2) .face{background:#ffe5e3;color:#521531}
+.silver #stack .case:nth-child(3) .face{background:#ffead8;color:#51250a}
+.silver .case .face::before{opacity:.44}
+.silver .shelves a{background:#e3f4ed;color:#103f32;--tone:#096544}
+.silver .shelves a+a{background:#eeebfd;color:#24194b;--tone:#5239a4}
+.silver .shelves p{font-weight:400}
+.silver #trellis{background:#f3faf7;color:#0b2119;border-block:1px solid #144b3b15}
+.silver #trellis em,.silver #trellis .plogo small,.silver #trellis .eyebrow,.silver #trellis .case-label,.silver #trellis .textlink,.silver #cycle,.silver .loop__core small{color:#136348}
+.silver #trellis .trellis-text>p,.silver .promo-text>p,.silver .loop__core p{color:#334e45;font-weight:400}
+.silver #grow{opacity:.37}
+.silver .trials .cta{border-radius:12px}
+.silver .trials a{background:#116244;color:white}
+.silver .trials button{color:#124737;box-shadow:inset 0 0 0 1px #13634870}
+.silver .loop__track{stroke:#186b4c6b}
+.silver .loop__node{background:#fff;color:#517367;border-color:#a9cabe}
+.silver .loop__node.is-on{background:#116244;color:white}
+.silver .loop__node.is-done{color:#136348;border-color:var(--trellis)}
+.silver .loop__legend li,.silver .loop__legend li.is-on{color:#144735;border-color:#13634842}
+.silver #promotion{border-color:#13634833}
+.silver #simulator{background:white;box-shadow:0 14px 52px #05291e0a,inset 0 0 0 1px #0a513128}
+.silver #convoy{background:#f7f6fd}
+.silver #convoy .convoy__head .lede{font-weight:400}
+.silver #diagram{filter:none}
+.silver .phases{border-color:var(--rule)}
+.silver .phases:before{background:var(--accent)}
+.silver #process .phases small,.silver #process .phases [aria-expanded=false] small{color:var(--accent)}
+.silver .phases i{font-weight:400;color:var(--copy)}
+.silver #principles{background:#f1f3fa;color:var(--type)}
+.silver #principles p{color:var(--copy);font-weight:400}
+.silver #contact{overflow:hidden}
+.silver #contact h2{color:var(--type);letter-spacing:-.06em}
+.silver .closing-mark{width:65%;right:-7.5%;top:50%;bottom:auto;translate:0 -50%;mask:none;background:none;opacity:1;display:block;aspect-ratio:1/.816}
+.silver #closingMetal{width:100%;height:100%;display:block}
+.silver footer{border-top:1px solid var(--rule)}
+.silver footer>div:first-child span,.silver footer nav,.silver footer>div:last-child{color:var(--copy)}
+@media(max-width:760px){
+ .silver #links{background:var(--sheet);color:var(--type);box-shadow:0 12px 52px #10193f1c,0 0 0 1px var(--rule)}
+ .silver .work-intro h2{font-size:9vw}
+ .silver .closing-mark{position:relative;top:auto;right:auto;translate:none;width:102%;margin:-4% auto;order:5}
+ .silver #contact{padding-block:10svh 2svh}
+ .silver #contact .contact-options{gap:16px}
+ .silver .contact-options a{font-size:14px}
+}
+@media(max-aspect-ratio:1/1),(max-width:720px) and (min-height:530px){
+ .silver .introduction h1{top:18.7%;font-size:min(8.61vw,5.48svh);line-height:1.085}
+ .silver .introduction h1 br.narrow{display:block}
+ .silver .introduction p{top:81.2%;width:min(88vw,34em);font-size:clamp(14px,min(4.04vw,1.99svh),21px);line-height:1.48}
+ .silver .introduction .try,.silver #revisit{bottom:max(8px,2svh);font-size:14px}
+ .silver #scope .timeline em{display:block}
+ .silver #scope .scope-title h2{font-size:9.8vw}
+}
+@media(max-height:680px) and (orientation:portrait){
+ .silver .introduction h1{top:20%}
+ .silver .introduction p{top:81.7%;font-size:clamp(13px,3.9vw,16px);line-height:1.36}
+ .silver #revisit,.silver .introduction .try{bottom:5px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:640px){
+ .silver .introduction h1{top:23%;font-size:6.2svh}
+ .silver .introduction p{width:61vw;top:79%;font-size:clamp(12px,2.6svh,16px);line-height:1.28}
+ .silver .introduction .try,.silver #revisit{bottom:1.5svh;font-size:13px}
+}
+
+.silver #revisit{bottom:auto;top:calc(100dvh - max(19px,3.5svh) - 44px)}
+.silver #nav .cta{border-radius:12px}
+.silver .entry-info .entry-command{min-width:10em}
+.silver .entry-info .entry-body{width:auto}
+@media(max-aspect-ratio:1/1),(max-width:720px) and (min-height:530px){
+  .silver #revisit{top:calc(100dvh - max(8px,2svh) - 44px)}
+}
+@media(max-height:680px) and (orientation:portrait){
+  .silver #revisit{top:calc(100dvh - 49px)}
+}
+@media(orientation:landscape) and (max-height:640px){
+  .silver #revisit{top:calc(98.5dvh - 44px)}
+}
