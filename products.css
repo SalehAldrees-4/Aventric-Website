@@ -142,10 +142,8 @@ html.silver .solution [data-trellis]{
   text-align:left;gap:.55em;font-size:clamp(14px,3.32cqw,21px);
   transition:color .22s
 }
-html.silver .solution [data-trellis] svg{display:block;flex:none;width:1.08em;height:1.08em}
+html.silver .solution [data-trellis] svg{color:var(--product);display:block;flex:none;width:1.08em;height:1.08em}
 html.silver .solution [data-trellis="profit"]{color:#064a33;-webkit-text-stroke:.029em}
-.solution [data-trellis="profit"] circle{fill:currentColor}
-.solution [data-trellis="profit"] path{fill:#fff}
 @container trellis (max-height:360px){
   .solution[data-kind="trellis"] .drop-details{gap:4px}
   .solution[data-kind="trellis"] p{font-size:clamp(14px,4.25cqw,16px)}

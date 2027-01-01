@@ -32,7 +32,8 @@ const baseline = {
   "opening.css": "c1485d1d6d3f3421c15860c5280464c3547c5959",
   "pathways.css": "2819c476efbf0600f5e3aac2a10ff32013160249",
   "pixel.css": "5a438704e8ab47ee8d33426e44e6a919d52480fb",
-  "products.css": "616e6619142256b2bcab55dab85c11dbff2bdc91",
+  // v35.1 keeps the label emphasis and uses one outlined icon for all capabilities.
+  "products.css": "6bf5d777295f411a700a108f214f2b9dab9a04f7",
   "silver.css": "2f78407a82c5e6e7cc20145205b83a46994e4827",
   "studio.css": "2472cadc60885edabd7bcaf4db1cbf43a5d4f82d",
   "style.css": "e87b2160985effad8ee401a05d98d891ed0ac7c8",
@@ -75,4 +76,13 @@ test('review mode keeps delivery off and does not install tracking',()=>{
   assert.equal(site.endpoint,null);
   site.track('path_open','saas');
   assert.equal(sandbox.window.dataLayer,undefined);
+});
+
+test('all four Trellis actions use one outlined play icon with emphasis on the first label',()=>{
+  const css=readFileSync('products.css','utf8');
+  const deck=readFileSync('deck.js','utf8');
+  assert.match(deck, /<circle[^>]+fill="none" stroke="currentColor"/);
+  assert.match(deck, /data-trellis="[^>]+>.*play.*name/);
+  assert.doesNotMatch(css, /\[data-trellis="profit"\]\s+(?:svg|circle|path)/);
+  assert.match(css, /\[data-trellis="profit"\]\{[^}]*-webkit-text-stroke:\.029em/);
 });
